@@ -1,0 +1,33 @@
+#include<stdio.h>
+struct Subject {
+    char name[50];
+    float marks;
+};
+int main() {
+    int n, i;
+    float total = 0.0, average = 0.0;
+    printf("Enter the number of subjects: ");
+    scanf("%d", &n);
+    if (n <= 0) {
+        printf("Please enter a valid number of subjects.\n");
+        return 1;
+    }
+    struct Subject subjects[n];
+    for (i = 0; i < n; i++) {
+        printf("\nEnter name of subject %d (single word): ", i + 1);
+        scanf("%s", subjects[i].name);
+        printf("Enter marks for %s: ", subjects[i].name);
+        scanf("%f", &subjects[i].marks);
+        total += subjects[i].marks;
+    }
+    average = total / n;
+    printf("\n--- Subject Summary ---\n");
+    for (i = 0; i < n; i++) {
+        printf("%s: %.2f\n", subjects[i].name, subjects[i].marks);
+    }
+    printf("-----------------------\n");
+    printf("Total Marks   : %.2f\n", total);
+    printf("Average Marks : %.2f\n", average);
+
+    return 0;
+}

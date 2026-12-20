@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include <stdlib.h>
+int main() {
+    FILE *fptr;
+    char buffer[256];
+    fptr = fopen("example.txt", "w");
+    if (fptr == NULL) {
+        printf("Error! Could not open file for writing.\n");
+        return 1;
+    }
+    fprintf(fptr, "Hello, World!\n");
+    fputs("This is a second line of text.\n", fptr);
+    fclose(fptr);
+    printf("Data written successfully.\n\n");
+    fptr = fopen("example.txt", "r");
+    if (fptr == NULL) {
+        printf("Error! Could not open file for reading.\n");
+        return 1;
+    }
+
+    printf("File contents:\n");
+    while (fgets(buffer, sizeof(buffer), fptr) != NULL) {
+        printf("%s", buffer);
+    }
+    fclose(fptr);
+    return 0;
+}

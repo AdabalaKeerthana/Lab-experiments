@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *file;
+    char filename[100];
+    long n, file_size;
+    int ch;
+    printf("Enter the file name: ");
+    scanf("%99s", filename);
+    printf("Enter the number of characters (n): ");
+    if (scanf("%ld", &n) != 1 || n < 0) {
+        printf("Invalid input for n.\n");
+        return 1;
+    }
+    file = fopen(filename, "rb");
+    if (file == NULL) {
+        perror("Error opening file");
+        return 1;
+    }
+    fseek(file, 0, SEEK_END);
+    file_size = ftell(file);
+    if (n >= file_size) {
+        fseek(file, 0, SEEK_SET);
+    } else {
+        fseek(file, -n, SEEK_END);
+    }
+    printf("\nLast %ld characters:\n", (n > file_size) ? file_size : n)
+    while ((ch = fgetc(file)) != EOF) {
+        putchar(ch);
+    }
+    printf("\n");
+
+    fclose(file);
+    return 0;
+}
